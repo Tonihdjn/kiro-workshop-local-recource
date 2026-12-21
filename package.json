@@ -1,0 +1,25 @@
+{
+  "name": "micro-blogging-app-local",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n BE,FE -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "start:backend": "npm --workspace=backend run start",
+    "start:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "build:frontend": "npm --workspace=frontend run build",
+    "test": "npm run test:backend",
+    "test:backend": "npm --workspace=backend test",
+    "test:e2e": "npm --workspace=frontend run test:e2e",
+    "reset:db": "npm --workspace=backend run reset:db"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
